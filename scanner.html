@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escáner QR</title>
+  <link rel="stylesheet" href="scanner.css">
+</head>
+<body>
+  <div id="video-wrap">
+    <video id="video" autoplay playsinline></video>
+  </div>
+  <div id="frame"></div>
+  <div id="status">Apunta al código QR</div>
+
+  <div id="manual-entry">
+    <textarea id="manualUuid" rows="3" placeholder="Escribe o pega UUIDs (uno por línea o separados por coma)" spellcheck="false"></textarea>
+    <button id="sendManualBtn">🔎 Consultar</button>
+  </div>
+
+  <div id="result">
+    <h2>Resultado QR</h2>
+    <div id="qrValue"></div>
+    <div id="apiLabel"></div>
+    <pre id="apiResponse"></pre>
+    <div id="actions">
+      <button id="rescanBtn">↻ Escanear otro</button>
+      <button id="cancelBtn" class="ghost hidden">⏹ Detener</button>
+      <button id="downloadBtn" class="ghost hidden">⬇ Guardar todos los documentos</button>
+      <button id="closeBtn" class="ghost">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="vendor/jsqr.js"></script>
+  <script src="scanner.js"></script>
+</body>
+</html>

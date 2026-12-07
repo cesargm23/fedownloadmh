@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Escáner QR</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Escáner QR</h1>
+    <span id="origin" title="Dominio de la pestaña seleccionada"></span>
+  </header>
+
+  <div id="tab-row">
+    <label for="tabSelect">Pestaña de la app (sessionStorage)</label>
+    <select id="tabSelect"></select>
+  </div>
+
+  <div id="video-wrap" class="hidden">
+    <video id="video" autoplay playsinline></video>
+    <canvas id="canvas" hidden></canvas>
+  </div>
+
+  <div id="settings" class="hidden">
+    <label for="apiTemplate">Ruta API (POST)</label>
+    <input type="text" id="apiTemplate" value="/prod/consulta/query/listaByFilter" spellcheck="false">
+  </div>
+
+  <div id="manual">
+    <label for="manualUuid">UUIDs (uno por línea o separados por coma)</label>
+    <textarea id="manualUuid" rows="4" placeholder="00b79aa1-24da-4bc2-8b67-c80e79782714&#10;00b79aa1-24da-4bc2-8b67-c80e79782715" spellcheck="false"></textarea>
+    <button id="sendBtn" class="primary">🔎 Consultar lista</button>
+    <button id="cancelBtn" class="hidden">⏹ Detener</button>
+  </div>
+
+  <p id="status" class="muted">Presiona Iniciar escaneo</p>
+  <div id="batchProgress" class="hidden"></div>
+
+  <div id="actions">
+    <button id="scanBtn" class="primary">📷 Iniciar escaneo</button>
+    <button id="fullPageBtn" class="hidden">↗ Abrir escaneo en pantalla completa</button>
+  </div>
+
+  <div id="result" class="hidden">
+    <h2>Resultado</h2>
+    <div id="qrValue"></div>
+    <div id="apiLabel"></div>
+    <pre id="apiResponse"></pre>
+    <button id="downloadBtn" class="hidden">⬇ Guardar todos los documentos</button>
+  </div>
+
+  <script src="vendor/jsqr.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
